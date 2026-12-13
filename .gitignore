@@ -1,0 +1,68 @@
+# Browser profiles and authentication
+.chrome-profile/
+user-data/
+storage_state.json
+cookies.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# Relay runtime files
+*.log
+.relay.log
+.relay.lock
+.relay_state.json
+.relay_session.json
+.relay_checkpoints.json
+.relay_cmd_*.ps1
+.relay_cmd_*.sh
+.relay_shot_*.png
+*_state.json
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# VS Code extension artifacts
+node_modules/
+*.vsix
+
+# Private development artifacts
+screenshots/
+examples/
+v2_logs/
+v3_state/
+v38_candidates/
+v38_candidate_state/
+cera_*.txt
+objective.txt
+v3_test.txt
+v31_test.txt
+vision_test.txt
+v34_*.jsonl
+v50_*
+v51_*
+v52_*
+*.bak
+*.backup
+*.pre_transport_fix
+_release.py
+
+# Operating system
+.DS_Store
+Thumbs.db

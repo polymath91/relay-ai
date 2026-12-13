@@ -1,0 +1,50 @@
+﻿{
+  "name": "relay-ai",
+  "displayName": "Relay AI",
+  "description": "Autonomous ChatGPT-to-VS-Code builder with automatic Chrome login check and Git rollback",
+  "version": "2.0.0",
+  "publisher": "polymath91",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onView:relayAi.panel",
+    "onCommand:relayAi.openPanel",
+    "onCommand:relayAi.rollbackLast"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "relay-ai-sidebar",
+          "title": "Relay AI",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "relay-ai-sidebar": [
+        {
+          "type": "webview",
+          "id": "relayAi.panel",
+          "name": "Relay AI Builder"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "relayAi.openPanel",
+        "title": "Relay AI: Open Autonomous Builder"
+      },
+      {
+        "command": "relayAi.rollbackLast",
+        "title": "Relay AI: Undo Last Build (Git Rollback)"
+      }
+    ]
+  }
+}
