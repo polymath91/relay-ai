@@ -2,7 +2,7 @@
   "name": "relay-ai",
   "displayName": "Relay AI",
   "description": "Autonomous ChatGPT-to-VS-Code builder with automatic Chrome login check and Git rollback",
-  "version": "2.0.0",
+  "version": "3.0.1",
   "publisher": "polymath91",
   "engines": {
     "vscode": "^1.85.0"

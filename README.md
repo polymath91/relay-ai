@@ -64,6 +64,9 @@ flowchart TD
 
 ```text
 relay_ai/
+├── .github/
+│   └── workflows/
+│       └── ci.yml           # Syntax checks and safe safeguard/parser CI
 ├── relay.py                 # Main orchestrator, Monster TUI, anti-hang engine, CLI
 ├── project_picker.py        # 4-option Project Hub, history, native folder picker
 ├── plan_parser.py           # Markdown PLAN.md parser and phase completion tracker
@@ -74,9 +77,10 @@ relay_ai/
 ├── install.ps1              # Windows PowerShell dependency installer & `relay` alias
 ├── start-browser.ps1        # Helper script to launch Chrome with CDP enabled
 ├── requirements.txt         # Runtime Python dependencies (playwright, rich)
+├── SECURITY.md              # Security policy, vulnerability reporting & safeguards
 ├── LICENSE                  # MIT License
-├── .gitignore               # Exclusions for profiles, logs, secrets, and artifacts
-└── vscode-extension/        # VS Code sidebar extension (package.json v2.0.0)
+├── .gitignore               # Exclusions for profiles, logs, secrets, and archives
+└── vscode-extension/        # VS Code sidebar extension (v3.0.1)
     ├── extension.js
     ├── package.json
     └── media/
@@ -192,7 +196,7 @@ You can also type a project idea directly at the menu prompt to start a new proj
 
 ## VS Code Extension Setup
 
-The sidebar extension lives in `vscode-extension/` (`package.json` version `2.0.0`).
+The sidebar extension lives in `vscode-extension/` (`package.json` version `3.0.1`).
 
 ### Locating `relay.py`
 
@@ -226,6 +230,8 @@ const RELAY_SCRIPT =
 
 - `.chrome-profile/`, `user-data/`, `storage_state.json`, `cookies.json`, `.env*`, `*.pem`, `*.key`, `credentials.json`, `secrets.json`, `.relay.log`, `.relay.lock`, `.relay_state.json`, `.relay_session.json`, `.relay_checkpoints.json`, `.relay_cmd_*`, and `.relay_shot_*` are excluded by `.gitignore`.
 - `execute_file_action()` enforces workspace containment via `_safe_resolve_inside()` so model-issued file writes cannot escape the target project directory.
+- `run_shell_streaming()` enforces `is_unsafe_shell_command()` and `is_blocking_server_command()` before execution to block destructive system/root commands, direct access to sensitive credential/profile files, and hanging foreground servers.
+- See [SECURITY.md](SECURITY.md) for the full security policy and vulnerability reporting process.
 - Do not run Relay AI against untrusted repositories or sensitive system directories.
 
 ---

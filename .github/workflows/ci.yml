@@ -1,0 +1,90 @@
+name: Relay AI CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-and-extension-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Python syntax compilation
+        run: |
+          python -m py_compile relay.py project_picker.py plan_parser.py browser_session.py version_guard.py vscode_context.py context_reader.py
+
+      - name: VS Code extension JS & JSON validation
+        run: |
+          node --check vscode-extension/extension.js
+          python -c "import json; json.load(open('vscode-extension/package.json', encoding='utf-8-sig'))"
+
+      - name: CLI help & safe safeguard unit checks
+        run: |
+          python relay.py --help > /dev/null
+          python - <<'EOF'
+          import tempfile
+          from pathlib import Path
+          import relay
+          from plan_parser import parse_markdown_plan
+
+          # 1. Plan parser check
+          d = Path(tempfile.mkdtemp())
+          plan = d / "PLAN.md"
+          plan.write_text("# Plan\n## Phase 1: Core\n- Files: `app.py`\n- Verify: `python -m py_compile app.py`\n", encoding="utf-8")
+          parsed = parse_markdown_plan(str(plan))
+          assert len(parsed) == 1 and parsed[0]["id"] == "P1"
+
+          # 2. Path traversal guard check
+          try:
+              relay._safe_resolve_inside(str(d), "../outside.txt")
+              raise AssertionError("Expected ValueError for path traversal")
+          except ValueError:
+              pass
+
+          # 3. Unsafe command & blocking server guard checks
+          assert relay.is_unsafe_shell_command("rm -rf /")
+          assert relay.is_unsafe_shell_command("cat .chrome-profile/Cookies")
+          assert relay.is_unsafe_shell_command("type credentials.json")
+          assert not relay.is_unsafe_shell_command("pytest -q")
+          assert relay.is_blocking_server_command("npm start")
+          assert not relay.is_blocking_server_command("npm test")
+          print("All CI safeguard and parser checks passed.")
+          EOF
+
+  windows-powershell-ast:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate PowerShell scripts via AST parser
+        shell: pwsh
+        run: |
+          foreach ($file in @("install.ps1", "start-browser.ps1")) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file).Path, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Error $_ }
+              exit 1
+            }
+          }
+          Write-Host "PowerShell AST validation passed."

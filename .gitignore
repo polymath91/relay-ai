@@ -43,6 +43,7 @@ node_modules/
 *.vsix
 
 # Private development artifacts
+_archive/
 screenshots/
 examples/
 v2_logs/

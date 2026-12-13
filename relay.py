@@ -702,11 +702,26 @@ def wait_for_reply(page, prev_turn: dict, ui: RelayUI, metrics: RunMetrics, time
     return get_last_assistant_turn(page).get("text", "")
 
 
+UNSAFE_SHELL_PATTERNS = [
+    (r"(?:^|\s|;|&)(?:rm\s+-rf\s+(?:/|~|\$HOME|[A-Za-z]:\\?\s*$)|del\s+/[^\n]*\s+[A-Za-z]:\\|remove-item\b[^\n]*-recurse[^\n]*[A-Za-z]:\\)", "destructive root/drive deletion"),
+    (r"\b(?:format\s+[A-Za-z]:|diskpart|bcdedit|cipher\s+/w|reg\s+delete\s+hklm)\b", "destructive system command"),
+    (r"(?:\.chrome-profile|[/\\]\.ssh\b|[/\\]\.aws\b|credentials\.json|secrets\.json|cookies\.json|storage_state\.json)", "sensitive credential or browser profile access"),
+]
+
+
 def is_blocking_server_command(command: str) -> bool:
     low = command.lower()
     if any(tok in low for tok in ("start-process", "start-job", "--help", "--version", "stop-process")):
         return False
     return any(re.search(pat, low) for pat in BLOCKING_SERVER_PATTERNS)
+
+
+def is_unsafe_shell_command(command: str) -> str:
+    low = command.lower()
+    for pat, reason in UNSAFE_SHELL_PATTERNS:
+        if re.search(pat, low):
+            return reason
+    return ""
 
 
 def kill_process_tree(proc: subprocess.Popen):
@@ -773,6 +788,16 @@ def run_shell_streaming(
             "Foreground dev servers never exit on their own. Run a finite unit test or headless logic check instead."
         )
         ui.emit("error", "Blocked foreground server command before execution.")
+        return 125, msg
+
+    unsafe_reason = is_unsafe_shell_command(command)
+    if unsafe_reason:
+        msg = (
+            f"EXIT_CODE: 125 (BLOCKED UNSAFE COMMAND: {unsafe_reason})\n"
+            f"Rejected command: {command}\n"
+            "Generated commands cannot access sensitive credential/profile files or run destructive system operations."
+        )
+        ui.emit("error", f"Blocked unsafe command ({unsafe_reason}) before execution.")
         return 125, msg
 
     tmp_script = None
