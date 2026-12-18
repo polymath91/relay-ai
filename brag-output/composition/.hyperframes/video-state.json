@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "historyId": "f5f3153b-dcbc-4c14-9f8b-f23f2157de20",
+  "currentRevision": "83eacfd0-ffd0-4142-9d25-8a70275353d1",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\41\\41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00"
+    },
+    "CLAUDE.md": {
+      "hash": "a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\a5\\a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812"
+    },
+    "assets/sfx/casino/card-place-1.ogg": {
+      "hash": "d8f26c33a665dcbdcc6f632f6050bc9dd548feb0d4942d4547615926d3926810",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\d8\\d8f26c33a665dcbdcc6f632f6050bc9dd548feb0d4942d4547615926d3926810"
+    },
+    "assets/sfx/casino/card-place-2.ogg": {
+      "hash": "903d5050718595e87864dd755643b476ab1a5533080dcc2dddc72570d33ba9f8",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\90\\903d5050718595e87864dd755643b476ab1a5533080dcc2dddc72570d33ba9f8"
+    },
+    "assets/sfx/casino/card-place-3.ogg": {
+      "hash": "1d988631a6e5201ed1bb0d728f2e43a3ec79401258426858793598044ac95841",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\1d\\1d988631a6e5201ed1bb0d728f2e43a3ec79401258426858793598044ac95841"
+    },
+    "assets/sfx/impact/impactBell_heavy_000.ogg": {
+      "hash": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\94\\94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f"
+    },
+    "assets/sfx/impact/impactSoft_medium_001.ogg": {
+      "hash": "7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\76\\7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf"
+    },
+    "assets/sfx/interface/bong_001.ogg": {
+      "hash": "d21d0f0b782445db579d11e2506b24cd1ac9d664ee33aeaf807761aa7b6fd710",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\d2\\d21d0f0b782445db579d11e2506b24cd1ac9d664ee33aeaf807761aa7b6fd710"
+    },
+    "assets/sfx/interface/click_002.ogg": {
+      "hash": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\ad\\adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+    },
+    "assets/sfx/interface/drop_001.ogg": {
+      "hash": "692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\69\\692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af"
+    },
+    "assets/sfx/keyboard/keypress-001.wav": {
+      "hash": "7b873548c399b9aa0efbe63052fe1344c5317a9b23455b8be3523f47d434daf1",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\7b\\7b873548c399b9aa0efbe63052fe1344c5317a9b23455b8be3523f47d434daf1"
+    },
+    "assets/sfx/keyboard/keypress-002.wav": {
+      "hash": "f58f93430c1ad434feb341a89b89740ccad75e7a775d778d91b7f206e0acbe8e",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\f5\\f58f93430c1ad434feb341a89b89740ccad75e7a775d778d91b7f206e0acbe8e"
+    },
+    "assets/sfx/keyboard/keypress-003.wav": {
+      "hash": "d67cf9547d99fc65c815c4c68fa9181e0af71419761cbb1d1f0a10eb8491a8d2",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\d6\\d67cf9547d99fc65c815c4c68fa9181e0af71419761cbb1d1f0a10eb8491a8d2"
+    },
+    "assets/sfx/keyboard/keypress-004.wav": {
+      "hash": "29e1aea1fb841a0663ce75e9d83e675ddc7ae5cef00c623bdda65a72604fde7e",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\29\\29e1aea1fb841a0663ce75e9d83e675ddc7ae5cef00c623bdda65a72604fde7e"
+    },
+    "assets/sfx/keyboard/keypress-005.wav": {
+      "hash": "619eb7e26571657b76fc9e1e3d99e85c3fc2259fa91c4c45f57384a85774ac24",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\61\\619eb7e26571657b76fc9e1e3d99e85c3fc2259fa91c4c45f57384a85774ac24"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "216b575751788e68941433d5f6c02e91ac24b8f7e180237d75a3bc0d90b3db24",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\21\\216b575751788e68941433d5f6c02e91ac24b8f7e180237d75a3bc0d90b3db24"
+    },
+    "meta.json": {
+      "hash": "1c120034a6685db88ec857a07ed02d040d069ad2a11223c17be29702e758fc0e",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\1c\\1c120034a6685db88ec857a07ed02d040d069ad2a11223c17be29702e758fc0e"
+    },
+    "package.json": {
+      "hash": "00256d84a6c6fbb0debda337c44ed6ae8f7e97381d164194c99595b5da1e242c",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\00\\00256d84a6c6fbb0debda337c44ed6ae8f7e97381d164194c99595b5da1e242c"
+    },
+    "assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3": {
+      "hash": "aa56ab1cdcbef6b05566c6a7c114323078580ccf6a740a9e6c6b6c4b40b4389f",
+      "content": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\aa\\aa56ab1cdcbef6b05566c6a7c114323078580ccf6a740a9e6c6b6c4b40b4389f"
+    }
+  },
+  "revisions": {
+    "83eacfd0-ffd0-4142-9d25-8a70275353d1": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797182058169,
+      "endedAt": 1797182058172,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\8f\\8f5c949e5249f786a1082a7976eed9f0ade9a46dbab44948d9c1bee8ac7c93fa",
+          "after": "C:\\Users\\kidcr\\.cache\\hyperframes\\history\\f5f3153b-dcbc-4c14-9f8b-f23f2157de20\\blobs\\21\\216b575751788e68941433d5f6c02e91ac24b8f7e180237d75a3bc0d90b3db24"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "83eacfd0-ffd0-4142-9d25-8a70275353d1",
+      "id": "de8be87d-eb19-40a0-9f3d-a88d4a3c408e"
+    },
+    "revisions": {
+      "83eacfd0-ffd0-4142-9d25-8a70275353d1": [
+        {
+          "id": "de8be87d-eb19-40a0-9f3d-a88d4a3c408e",
+          "scope": "project",
+          "report": "C:\\Users\\kidcr\\RelayAI\\relay_ai\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\de8be87d-eb19-40a0-9f3d-a88d4a3c408e.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797182064721,
+          "contentHash": "cd0ec8e7ac0d1ec4f9f12f65c2373889160476cf94cdd0bddc88f629a886faee",
+          "revision": "83eacfd0-ffd0-4142-9d25-8a70275353d1",
+          "inputFingerprint": "8075296577f75387896bef0f5c8fd41c95a5228d07950caf4bb678a78bc65e4e",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "409b77be-e67d-40d4-9fe8-61fc215eca01",
+        "scope": "project",
+        "report": "C:\\Users\\kidcr\\RelayAI\\relay_ai\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\409b77be-e67d-40d4-9fe8-61fc215eca01.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797182027133,
+        "contentHash": "ea7bea31e895ba6d0376c7e6be1a3de5d0cc1a845f621a56a2cc513a6bac9704",
+        "revision": null,
+        "inputFingerprint": "b6bb79e9bbd0ad6a7b1e11c24430354bbc77def4b3c1e7747f3ac4b4224124da",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  }
+}

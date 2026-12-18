@@ -1,0 +1,1 @@
+Tired of $200/mo API bills or copy-pasting ChatGPT code at 2 AM? Relay AI v3.0 connects to your existing ChatGPT web session over Chrome CDP to plan, write, test, and Git-checkpoint code locally — MIT open source at github.com/polymath91/relay-ai.

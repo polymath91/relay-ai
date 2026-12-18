@@ -266,3 +266,17 @@ const RELAY_SCRIPT =
 - **License**: [MIT License](LICENSE)
 - **Author**: Nihar Thatikonda ([polymath91](https://github.com/polymath91))
 - **Repository**: https://github.com/polymath91/relay-ai
+
+### Ubuntu & Linux Server Setup
+
+```bash
+git clone [https://github.com/polymath91/relay-ai.git](https://github.com/polymath91/relay-ai.git)
+cd relay-ai
+chmod +x install.sh
+./install.sh
+source ~/.bashrc
+relay
+```
+
+For headless Ubuntu servers (no GUI), run `relay --headless` or `xvfb-run -a relay`.
+

@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 import atexit
 import datetime
 import hashlib
@@ -31,6 +31,9 @@ from browser_session import (
     open_fresh_chatgpt_session,
 )
 from plan_parser import mark_phase_complete_in_md, parse_markdown_plan
+from browser_registry import kill_process_tree, resolve_active_browser, select_browser_interactive
+from chatgpt_dom_guard import dismiss_inline_edit_boxes, handle_chat_limit_if_present, locate_main_composer, safe_send_prompt
+from progress_tracker import STRICT_SCOPE_PROMPT_BLOCK, compute_project_progress, extract_phase_progress, render_dual_progress_hud
 from project_picker import record_project_history, run_interactive_launcher
 from version_guard import VersionGuard
 from vscode_context import build_project_snapshot, resolve_project_path
@@ -619,35 +622,8 @@ def parse_action(reply: str):
 
 
 def send_message(page, text: str, image_path: str = None):
-    page.bring_to_front()
-    if image_path and os.path.exists(image_path):
-        file_input = page.locator('input[type="file"]').first
-        file_input.set_input_files(image_path)
-        time.sleep(2.5)
-
-    composer = page.locator('#prompt-textarea, div[contenteditable="true"]').locator("visible=true").first
-    composer.wait_for(state="visible", timeout=20000)
-    composer.click()
-    time.sleep(0.15)
-    page.keyboard.press("Control+A")
-    page.keyboard.press("Backspace")
-    page.keyboard.insert_text(text)
-    page.evaluate("""() => {
-        const el = document.querySelector('#prompt-textarea, div[contenteditable="true"]');
-        if (el) el.dispatchEvent(new Event('input', { bubbles: true }));
-    }""")
-    time.sleep(0.4)
-
-    for _ in range(40):
-        clicked = page.evaluate("""() => {
-            const btn = document.querySelector('button[data-testid="send-button"]') || document.querySelector('button[aria-label*="Send"]');
-            if (btn && !btn.disabled) { btn.click(); return true; }
-            return false;
-        }""")
-        if clicked:
-            return
-        time.sleep(0.3)
-    page.keyboard.press("Enter")
+    handle_chat_limit_if_present(page, send_handoff=False)
+    return safe_send_prompt(page, text)
 
 
 def wait_for_reply(page, prev_turn: dict, ui: RelayUI, metrics: RunMetrics, timeout_s: int = 360) -> str:
@@ -929,12 +905,9 @@ def run_builtin_sanity_check(project_dir: str, ui: RelayUI, required_files: list
         if not target.exists():
             issues.append(f"Declared phase file missing on disk: {rel}")
 
-    py_files = [p for p in root.rglob("*.py") if ".venv" not in p.parts and "venv" not in p.parts]
-    js_files = [
-        p for p in root.rglob("*.js")
-        if "node_modules" not in p.parts and not p.name.startswith(".relay_")
-    ]
-    html_files = list(root.rglob("*.html"))
+    py_files = [p for p in root.rglob("*.py") if not {".venv", "venv", "node_modules", ".git"}.intersection(p.relative_to(root).parts)]
+    js_files = [p for p in root.rglob("*.js") if not {".venv", "venv", "node_modules", ".git"}.intersection(p.relative_to(root).parts) and not p.name.startswith(".relay_")]
+    html_files = [p for p in root.rglob("*.html") if not {".venv", "venv", "node_modules", ".git"}.intersection(p.relative_to(root).parts)]
 
     for pyf in py_files:
         rc, out = run_shell_streaming(f'python -m py_compile "{pyf}"', project_dir, ui, idle_timeout_s=20, hard_timeout_s=30)
@@ -1181,6 +1154,8 @@ def resolve_inputs(args, ui: RelayUI) -> tuple[str, str, str, str]:
     if args.resume:
         saved = load_session_state(args.project)
         ui.draw_monster_launch_screen()
+        if not args.json_events:
+            select_browser_interactive(ui, cli_browser=getattr(args, 'browser', ''))
         return (
             saved["project_dir"],
             saved.get("prompt", "Resume and complete the project according to PLAN.md."),
@@ -1196,6 +1171,8 @@ def resolve_inputs(args, ui: RelayUI) -> tuple[str, str, str, str]:
         )
         if not args.json_events:
             ui.draw_monster_launch_screen()
+        if not args.json_events:
+            select_browser_interactive(ui, cli_browser=getattr(args, 'browser', ''))
         resolved_chat = args.chat_url
         resolved_plan = args.plan
         sess_file = Path(project_dir) / ".relay_session.json"
@@ -1223,7 +1200,7 @@ def resolve_inputs(args, ui: RelayUI) -> tuple[str, str, str, str]:
     except Exception:
         pass
 
-    mode, chosen_dir, goal, plan_path, saved_chat = run_interactive_launcher(ui, last_session=last_sess)
+    mode, chosen_dir, goal, plan_path, saved_chat = run_interactive_launcher(ui, last_session=last_sess, cli_browser=getattr(args, 'browser', ''))
 
     if mode == "edit":
         args.edit = True
@@ -1240,13 +1217,21 @@ def resolve_inputs(args, ui: RelayUI) -> tuple[str, str, str, str]:
     return project_dir, goal, "", args.chat_url
 
 
+
+def _v32_enhance_phase_prompt(prompt_text: str) -> str:
+    return prompt_text if STRICT_SCOPE_PROMPT_BLOCK in prompt_text else (prompt_text.rstrip() + '\n\n' + STRICT_SCOPE_PROMPT_BLOCK)
+
 def main():
+    if "--headless" in sys.argv:
+        os.environ["RELAY_HEADLESS"] = "1"
     parser = argparse.ArgumentParser(description="Relay AI v3.0 — Monster TUI Autonomous Coding Agent")
     parser.add_argument("--project", default="", help="Optional existing project folder path")
     parser.add_argument("--prompt", default="", help="Optional project goal prompt")
     parser.add_argument("--plan", default="", help="Optional existing PLAN.md path")
     parser.add_argument("--chat-url", default="", help="Optional existing ChatGPT conversation URL or ID")
     parser.add_argument("--resume", action="store_true", help="Resume the last interrupted Relay AI session")
+    parser.add_argument("--browser", default="", help="Browser ID or executable path (chrome, edge, brave, opera, firefox, etc.)")
+    parser.add_argument("--headless", action="store_true", help="Run browser in headless mode (Ubuntu / Linux server)")
     parser.add_argument("--edit", action="store_true", help="Open an existing project directly in the post-build revision loop")
     parser.add_argument("--cdp", default="http://127.0.0.1:9222", help="Chrome remote debugging URL")
     parser.add_argument("--verify-cmd", default="", help="Optional global test command")

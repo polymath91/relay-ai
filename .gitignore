@@ -67,3 +67,6 @@ _release.py
 # Operating system
 .DS_Store
 Thumbs.db
+.relay_backup_*/
+_upgrade_relay_v32.py
+_upgrade_*.py

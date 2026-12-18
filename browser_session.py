@@ -1,4 +1,6 @@
-﻿import os
+from browser_registry import is_headless_environment, get_profile_dir_for_browser, is_cdp_ready, launch_cdp_browser, resolve_active_browser
+from chatgpt_dom_guard import dismiss_inline_edit_boxes, handle_chat_limit_if_present, locate_main_composer, safe_send_prompt
+import os
 import shutil
 import subprocess
 import time
@@ -144,3 +146,26 @@ def open_fresh_chatgpt_session(playwright_instance, cdp_url: str, emit_fn, chat_
         )
 
     return browser, page
+
+def connect_active_browser(playwright_obj, cdp_port: int = 9222, start_url: str = "https://chatgpt.com/"):
+    b = resolve_active_browser()
+    if not b:
+        raise RuntimeError("No supported browser detected.")
+    if b.get("engine") == "firefox":
+        ctx = playwright_obj.firefox.launch_persistent_context(
+            user_data_dir=str(get_profile_dir_for_browser("firefox")),
+            executable_path=b["path"],
+            headless=is_headless_environment(),
+        )
+        pg = ctx.pages[0] if ctx.pages else ctx.new_page()
+        if "chatgpt.com" not in (pg.url or ""):
+            pg.goto(start_url, wait_until="domcontentloaded")
+        return None, ctx, pg
+    launch_cdp_browser(b, port=cdp_port, start_url=start_url)
+    br = playwright_obj.chromium.connect_over_cdp(f"http://127.0.0.1:{cdp_port}")
+    ctx = br.contexts[0] if br.contexts else br.new_context()
+    pg = next((x for x in ctx.pages if "chatgpt.com" in (x.url or "")), None)
+    if pg is None:
+        pg = ctx.new_page()
+        pg.goto(start_url, wait_until="domcontentloaded")
+    return br, ctx, pg
